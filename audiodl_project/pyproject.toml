@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiodl"
+version = "0.1.0"
+description = "Windows CLI tool to download audio from YouTube and SoundCloud into MP3/WAV/FLAC"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "OpenAI" }
+]
+dependencies = [
+  "yt-dlp>=2025.1.0"
+]
+
+[project.scripts]
+audiodl = "audiodl.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["audiodl*"]
